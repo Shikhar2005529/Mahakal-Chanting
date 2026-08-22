@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahakal Sawan Digital Portal 🔱</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- MediaPipe AI Libraries for Hand Tracking -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="rain-container" id="rain-container"></div>
+
+    <audio id="bg-music" loop><source src="shiva-mantra.mp3" type="audio/mpeg"></audio>
+    <audio id="bell-sound"><source src="temple-bell.mp3" type="audio/mpeg"></audio>
+
+    <nav class="navbar">
+        <div class="nav-logo">🔱 Mahakal AI Portal</div>
+        <div class="nav-controls">
+            <button id="theme-toggle" class="icon-btn" title="Toggle Light/Dark Mode">🌙</button>
+            <button id="music-toggle" class="icon-btn" title="Toggle Music">🎵</button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1 class="floating-text glow-text">ॐ नमः शिवाय</h1>
+        <p class="subtitle">AI Gesture, Voice Powered & Cyber Secure Devotional Portal</p>
+        <!-- 📅 Sawan Somwar Live Countdown -->
+        <div id="countdown-banner" class="countdown-banner">
+            <span>⏳ Next Sawan Somwar Countdown: </span><span id="timer-display" class="gold-text">Calculating...</span>
+        </div>
+    </header>
+
+    <main>
+        <!-- 📜 Daily Shiv Puran Quote -->
+        <section class="card quote-card">
+            <h3 class="gold-text">✨ Sawan Divine Suvichar</h3>
+            <p id="quote-text" class="about-text">"Loading today's divine message..."</p>
+        </section>
+
+        <!-- AI Camera Container -->
+        <section class="card ai-card">
+            <h3 class="gold-text">📷 AI Hand Gesture Tracker</h3>
+            <p>Raise your hand / show index finger to chant automatically without touching!</p>
+            <div class="webcam-box">
+                <video id="webcam" autoplay playsinline></video>
+                <canvas id="canvas-output"></canvas>
+            </div>
+            <button id="camera-btn" class="btn btn-outline">📷 Enable Camera AI</button>
+        </section>
+
+        <!-- Digital Counter & Mantra Switcher -->
+        <section class="card premium-card" id="jaap-section">
+            <h2 class="gold-text">🔱 Digital Jaap & Mala</h2>
+            
+            <!-- 📿 Custom Mantra Switcher -->
+            <div class="mantra-switcher">
+                <label for="mantra-select">Choose Mantra: </label>
+                <select id="mantra-select">
+                    <option value="ॐ नमः शिवाय">ॐ नमः शिवाय (Moola Mantra)</option>
+                    <option value="ॐ त्र्यम्बकं यजामहे">ॐ त्र्यम्बकं यजामहे (Mahamrityunjaya)</option>
+                    <option value="ॐ तत्पुरुषाय विद्महे">ॐ तत्पुरुषाय विद्महे (Shiv Gayatri)</option>
+                </select>
+            </div>
+
+            <div class="target-container">
+                <label for="daily-target">Daily Target (Malas): </label>
+                <input type="number" id="daily-target" value="1" min="1" max="108">
+            </div>
+
+            <div class="counter-display">
+                <div class="active-mantra-title" id="displayed-mantra">ॐ नमः शिवाय</div>
+                <div class="main-count">
+                    <span id="counter" class="glow-number">0</span><span class="total">/108</span>
+                </div>
+                <div class="mala-count">Mala Completed: <span id="mala-counter" class="gold-text">0</span></div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="jaap-btn" class="btn btn-gold">Chant ॐ</button>
+                <button id="share-btn" class="btn btn-outline">📤 Share Progress</button>
+                <button id="reset-today-btn" class="btn btn-danger">🔄 Reset Today</button>
+            </div>
+
+            <!-- 🏆 Gamification Badges -->
+            <div class="badges-section">
+                <h4 class="gold-text">🏆 Achievement Badges</h4>
+                <div id="badges-container" class="badges-flex">
+                    <span class="badge locked" id="badge-1">🥉 Bronze Mala</span>
+                    <span class="badge locked" id="badge-2">🥈 Silver Rudraksha</span>
+                    <span class="badge locked" id="badge-3">🥇 Gold Trishul</span>
+                </div>
+            </div>
+
+            <div class="stats-dashboard">
+                <div class="stat-box">
+                    <h4>🔥 Streak</h4>
+                    <p id="streak-count">0 Days</p>
+                </div>
+                <div class="stat-box">
+                    <h4>📊 Daily</h4>
+                    <p id="daily-total">0</p>
+                </div>
+                <div class="stat-box">
+                    <h4>📊 All Time</h4>
+                    <p id="all-time-total">0</p>
+                </div>
+            </div>
+        </section>
+
+       <!-- 🖼️ Mahakal 1008 Mantra & Live Darshan Modal -->
+<section class="card temple-card" style="border: 2px solid var(--gold); background: linear-gradient(135deg, rgba(20,15,0,0.85), rgba(10,10,10,0.95));">
+    <h3 class="gold-text">🏛️ Mahakaleshwar Ujjain - Divine 1008 Mantra & Live Darshan</h3>
+    <p class="about-text" style="margin-bottom: 1.2rem; color: var(--text-secondary);">Listen to powerful 1008 Maha Mrityunjaya / Shiva Mantras and connect with live temple view.</p>
+    
+    <!-- Working Interactive Video Container (Bypasses Error 153) -->
+    <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--gold); background: #000; box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);">
+        <a href="https://www.youtube.com/watch?v=23VHFW21X70" target="_blank" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <!-- YouTube High Quality Thumbnail -->
+            <img src="https://img.youtube.com/vi/23VHFW21X70/hqdefault.jpg" alt="1008 Shiva Mantra" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: opacity 0.3s ease;">
+            <!-- Custom Play Button Overlay -->
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(255, 0, 0, 0.9); color: white; width: 70px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 25px rgba(255,0,0,0.7); transition: transform 0.3s ease;">
+                <div style="width: 0; height: 0; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 16px solid white; margin-left: 3px;"></div>
+            </div>
+            <!-- Bottom Label -->
+            <div style="position: absolute; bottom: 12px; left: 12px; background: rgba(0,0,0,0.8); color: var(--gold); padding: 6px 12px; border-radius: 6px; font-size: 0.9rem; font-weight: 700; border: 1px solid var(--border-color);">
+                ▶ Play 1008 Shiva Mantra (Click to Watch)
+            </div>
+        </a>
+    </div>
+
+    <!-- Watch Live Darshan Button Below Video -->
+    <div style="margin-top: 1.5rem; text-align: center;">
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.8rem;">Want to experience real-time temple view?</p>
+        <a href="https://www.youtube.com/@ShriMahakaleshwarUjjain/live" target="_blank" class="btn btn-gold" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);">
+            <span style="width: 12px; height: 12px; background: #ff0000; border-radius: 50%; display: inline-block; animation: pulse 1s infinite;"></span>
+            🔴 Watch Live Darshan on YouTube
+        </a>
+    </div>
+</section>
+
+        <!-- 🛡️ Cyber Seva (Link Scanner & Quiz) -->
+        <section class="card cyber-seva">
+            <h3>🛡️ Mahakal Cyber Seva & Safety</h3>
+            <p>Scan links before making online donations or VIP bookings during Sawan.</p>
+            <div class="scanner-box">
+                <input type="text" id="url-input" placeholder="Paste donation/darshan link...">
+                <button id="scan-btn" class="btn cyber-btn">Scan Link</button>
+            </div>
+            <div id="scan-result" class="hidden"></div>
+
+            <!-- Cyber Safety Mini Quiz -->
+            <div class="quiz-box">
+                <h4 style="color: #00ccff; margin-top: 1.5rem;">🧠 Cyber Security Festival Quiz</h4>
+                <p id="quiz-question" style="margin: 0.5rem 0;">Q: What should you do if someone sends an unofficial QR code for VIP Mahakal Darshan?</p>
+                <div id="quiz-options" class="quiz-options">
+                    <button class="btn-outline quiz-opt" data-correct="false">Pay immediately</button>
+                    <button class="btn-outline quiz-opt" data-correct="true">Report & ignore (Scam)</button>
+                </div>
+                <p id="quiz-feedback" style="margin-top: 0.5rem; font-weight: bold;"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Built with Devotion & AI 🔱 Har Har Mahadev</p>
+        <p class="footer-sub">Stay Secure. Stay Blessed.</p>
+    </footer>
+
+    <div id="celebration-overlay" class="hidden">
+        <h1 class="celebration-text">🌺 1 Mala Complete! 🌺</h1>
+        <h2>Har Har Mahadev</h2>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
